@@ -14,6 +14,7 @@ The necessary preparation steps are:
    *   **curl**, **network commands**, and **inetutils**: Required for networking operations and file transfers.
    *   **Filza File Manager**: Provides local graphical file management capabilities.
    *   **Core Utilities / Bash / Python:** The fundamental Unix tools required to run the lightweight API scripts (Option 2).
+3. **Initial File Transfer via AirDrop:** Before OpenSSH is fully configured, utilizing **AirDrop** from a modern Apple device (iPhone, iPad, Mac) is the most efficient method to transfer configuration scripts to the iPad Mini. Once received, use **Filza File Manager** to organize the files.
 
 ## 3. Architectural Approaches
 

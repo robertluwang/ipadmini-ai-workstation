@@ -29,6 +29,10 @@ You will need to install the following via Cydia:
 - `install.sh`: Master installer script to link the dotfiles to your `/var/mobile/` home directory.
 - `scripts/`: Contains the necessary config files (`.bashrc`, `.bash_profile`, chat scripts, SSH setup).
 
+## Transferring Files
+
+Before SSH is fully configured for remote access, the most efficient way to transfer these scripts to your iPad Mini from a modern iPhone, iPad, or Mac is via **AirDrop**. Once AirDropped, you can use **Filza File Manager** to locate and move the files to the correct directory (e.g., `/var/mobile/`).
+
 ## Installation
 
 Run the installation script directly on your jailbroken iPad (e.g., in NewTerm or standard SSH session):
