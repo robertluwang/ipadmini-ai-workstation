@@ -19,6 +19,8 @@ It is not possible to install modern apps from the App Store on iOS 9. You **mus
 You will need to install the following via Cydia:
 *   **WhiteTerminal** (or NewTerm) to access the command line.
 *   **OpenSSH** to act as a client connecting to your remote VM.
+*   **curl**, **network commands**, and **inetutils** for networking utilities.
+*   **Filza File Manager** for file system navigation.
 *   **Python / Core Utilities** to run the local API scripts.
 
 ## Files

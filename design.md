@@ -9,8 +9,10 @@ It is physically impossible to install modern applications natively on an iOS 9 
 The necessary preparation steps are:
 1. **Jailbreak the Device:** Use a tool compatible with iOS 9 (e.g., Phoenix) to install Cydia.
 2. **Install Core Utilities from Cydia:**
+   *   **WhiteTerminal** (or NewTerm): Provides the physical local command line interface to interact with the device locally.
    *   **OpenSSH:** Required to establish connections to remote servers (Option 1).
-   *   **WhiteTerminal (or NewTerm):** Provides the physical local command line interface to interact with the device locally.
+   *   **curl**, **network commands**, and **inetutils**: Required for networking operations and file transfers.
+   *   **Filza File Manager**: Provides local graphical file management capabilities.
    *   **Core Utilities / Bash / Python:** The fundamental Unix tools required to run the lightweight API scripts (Option 2).
 
 ## 3. Architectural Approaches
