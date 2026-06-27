@@ -3,7 +3,17 @@
 ## 1. Executive Summary
 This document outlines the strategic blueprint and solution design for repurposing an iPad Mini (running iOS 9) as a fully functional AI workstation. Due to the hardware and operating system limitations of older Apple devices, the architecture utilizes a hybrid approach, delegating operations strategically between a powerful remote compute server and lightweight local scripts.
 
-## 2. Architectural Approaches
+## 2. Prerequisites & Jailbreak
+It is physically impossible to install modern applications natively on an iOS 9 device. Apple's App Store no longer supports it, and sideloading without developer certificates fails. **To utilize this workstation design, the iPad Mini MUST be jailbroken.** 
+
+The necessary preparation steps are:
+1. **Jailbreak the Device:** Use a tool compatible with iOS 9 (e.g., Phoenix) to install Cydia.
+2. **Install Core Utilities from Cydia:**
+   *   **OpenSSH:** Required to establish connections to remote servers (Option 1).
+   *   **WhiteTerminal (or NewTerm):** Provides the physical local command line interface to interact with the device locally.
+   *   **Core Utilities / Bash / Python:** The fundamental Unix tools required to run the lightweight API scripts (Option 2).
+
+## 3. Architectural Approaches
 
 The solution splits operations into two distinct deployment models to optimize performance, battery life, and capabilities:
 

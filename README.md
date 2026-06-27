@@ -14,6 +14,13 @@ Due to hardware constraints and outdated SSL/TLS certificates on iOS 9, running 
    - Uses native lightweight Python/Bash to make HTTP requests to a centralized LLM proxy (like LiteLLM).
    - Perfect for quick queries and chat UI directly on the iPad with low latency.
 
+## Prerequisites: Jailbreaking
+It is not possible to install modern apps from the App Store on iOS 9. You **must** jailbreak the iPad before beginning. 
+You will need to install the following via Cydia:
+*   **WhiteTerminal** (or NewTerm) to access the command line.
+*   **OpenSSH** to act as a client connecting to your remote VM.
+*   **Python / Core Utilities** to run the local API scripts.
+
 ## Files
 
 - `design.md`: The complete architectural solution design.
