@@ -1,0 +1,27 @@
+# .bashrc for iPad Mini AI Workstation
+# Defines the environment for both Remote and Local operational modes.
+
+# 1. Colors & Prompt
+export PS1="\[\e[36m\]\u@ipad\[\e[m\]:\[\e[32m\]\w\[\e[m\]$ "
+
+# 2. Essential Aliases
+alias ll='ls -la'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# 3. Environment Variables for LiteLLM (Option 2 - API Client)
+# Replace YOUR_OCI_IP and keys with your actual server details
+export LITELLM_URL="http://YOUR_OCI_IP:4000"
+export LITELLM_MASTER_KEY="sk-your-litellm-master-key"
+export LITELLM_MODEL="gemini-1.5-pro-preview"
+
+# 4. Mode Launchers
+# Option 1: Remote Dumb Terminal (SSH bypass for old clients)
+alias oci='ssh -i ~/.ssh/id_ecdsa ubuntu@YOUR_OCI_IP -t "tmux attach || tmux new"'
+
+# Option 2: Local AI Chat Client
+alias ai='python ~/scripts/local_chat.py'
+
+# 5. Fix for curl/wget SSL issues on iOS 9 (Disables SSL verification locally due to expired CA certs)
+alias curl='curl -k'
+alias wget='wget --no-check-certificate'

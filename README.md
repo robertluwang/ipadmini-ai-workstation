@@ -1,0 +1,31 @@
+# iPad Mini (iOS 9) AI Workstation
+
+This repository contains the architecture design and configuration scripts to turn an older iPad Mini (iOS 9) into a fully functional AI workstation, utilizing a hybrid local/remote approach.
+
+## Overview
+
+Due to hardware constraints and outdated SSL/TLS certificates on iOS 9, running modern AI tools natively is impossible. We solve this by splitting the workload into two modes:
+
+1. **Option 1: The "Dumb Terminal" (Remote Agent Workflows)**
+   - Uses `tmux` and `ssh` with ECDSA keys to bypass cipher mismatches.
+   - Offloads all heavy lifting, docker containers, and coding agents to an Oracle Cloud Infrastructure (OCI) VM.
+
+2. **Option 2: The "API Client" (Local Bash / Python Scripts)**
+   - Uses native lightweight Python/Bash to make HTTP requests to a centralized LLM proxy (like LiteLLM).
+   - Perfect for quick queries and chat UI directly on the iPad with low latency.
+
+## Files
+
+- `design.md`: The complete architectural solution design.
+- `install.sh`: Master installer script to link the dotfiles to your `/var/mobile/` home directory.
+- `scripts/`: Contains the necessary config files (`.bashrc`, `.bash_profile`, chat scripts, SSH setup).
+
+## Installation
+
+Run the installation script directly on your jailbroken iPad (e.g., in NewTerm or standard SSH session):
+
+```bash
+./install.sh
+```
+
+Ensure you read `design.md` for proper configuration of your OCI VM and LiteLLM environment variables.
