@@ -18,7 +18,11 @@ PROMPT="$1"
 # Escape double quotes to avoid breaking JSON
 PROMPT_ESCAPED="${PROMPT//\"/\\\"}"
 
-PAYLOAD="{\"model\": \"$MODEL\", \"messages\": [{\"role\": \"user\", \"content\": \"$PROMPT_ESCAPED\"}]}"
+if [ "${LITELLM_ENABLE_SEARCH:-false}" = "true" ]; then
+    PAYLOAD="{\"model\": \"$MODEL\", \"messages\": [{\"role\": \"user\", \"content\": \"$PROMPT_ESCAPED\"}], \"tools\": [{\"googleSearch\": {}}]}"
+else
+    PAYLOAD="{\"model\": \"$MODEL\", \"messages\": [{\"role\": \"user\", \"content\": \"$PROMPT_ESCAPED\"}]}"
+fi
 
 # Using curl -k to bypass iOS 9 certificate issues
 RESPONSE=$(curl -k -s -X POST "$URL" \

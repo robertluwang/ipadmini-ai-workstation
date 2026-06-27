@@ -49,6 +49,8 @@ def chat():
                 "model": model,
                 "messages": messages
             }
+            if os.environ.get("LITELLM_ENABLE_SEARCH", "false").lower() == "true":
+                data["tools"] = [{"googleSearch": {}}]
             
             req = urllib2.Request(url, json.dumps(data).encode('utf-8'))
             req.add_header('Content-Type', 'application/json')
