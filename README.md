@@ -48,4 +48,14 @@ cp .env.template ~/.env
 nano ~/.env # add your OCI IP, user, SSH key, and LiteLLM keys
 ```
 
+### Local AI Chat CLI Setup
+
+For the native local AI chatbot client, we use the optimized `chat_cli.py` from the zero-dependency [chat-py-cli](https://github.com/robertluwang/chat-py-cli) repository instead of bundling it here. Clone it directly to your iPad's home directory:
+
+```bash
+git clone https://github.com/robertluwang/chat-py-cli.git ~/chat-py-cli
+```
+
+The custom `.bashrc` automatically aliases the `ai` command to execute `python ~/chat-py-cli/chat_cli.py`.
+
 Ensure you read `design.md` for proper configuration of your OCI VM and LiteLLM environment variables.

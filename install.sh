@@ -14,12 +14,10 @@ cp scripts/bash_profile_ipad ~/.bash_profile
 
 # Copy Python scripts and shell utilities
 echo "Copying local chat client and utilities to ~/scripts/..."
-cp scripts/local_chat.py ~/scripts/
 cp scripts/chat.sh ~/scripts/
 cp scripts/setup_ecdsa.sh ~/scripts/
 
 # Ensure scripts are executable
-chmod +x ~/scripts/local_chat.py
 chmod +x ~/scripts/chat.sh
 chmod +x ~/scripts/setup_ecdsa.sh
 

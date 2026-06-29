@@ -18,8 +18,8 @@ fi
 # Option 1: Remote Dumb Terminal (SSH bypass for old clients)
 alias oci='ssh -i $SSH_KEY $OCI_USER@$OCI_IP -t "tmux attach || tmux new"'
 
-# Option 2: Local AI Chat Client
-alias ai='python ~/scripts/local_chat.py'
+# Option 2: Local AI Chat Client (cloned from chat-py-cli)
+alias ai='python ~/chat-py-cli/chat_cli.py'
 
 # 5. Fix for curl/wget SSL issues on iOS 9 (Disables SSL verification locally due to expired CA certs)
 alias curl='curl -k'
