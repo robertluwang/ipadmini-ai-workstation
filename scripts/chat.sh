@@ -3,9 +3,9 @@
 # A lightweight pure-bash single-shot CLI for the LiteLLM API
 # Good for quick queries without starting the interactive python session
 
-URL="${LITELLM_URL:-http://localhost:4000}/chat/completions"
+URL="${LITELLM_URL:-http://127.0.0.1:4000/v1/chat/completions}"
 KEY="${LITELLM_MASTER_KEY}"
-MODEL="${LITELLM_MODEL:-gemini-1.5-pro-preview}"
+MODEL="${LITELLM_MODEL:-gemini-flash}"
 
 if [ -z "$1" ]; then
     echo "Usage: chat \"Your message here\""

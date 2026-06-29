@@ -9,16 +9,14 @@ alias ll='ls -la'
 alias ..='cd ..'
 alias ...='cd ../..'
 
-# 3. Environment Variables for LiteLLM (Option 2 - API Client)
-# Replace YOUR_OCI_IP and keys with your actual server details
-export LITELLM_URL="http://YOUR_OCI_IP:4000"
-export LITELLM_MASTER_KEY="sk-your-litellm-master-key"
-export LITELLM_MODEL="gemini-1.5-pro-preview"
-export LITELLM_ENABLE_SEARCH="true"  # Enables Google Search grounding for Gemini models
+# 3. Source environment variables (~/.env)
+if [ -f ~/.env ]; then
+    source ~/.env
+fi
 
 # 4. Mode Launchers
 # Option 1: Remote Dumb Terminal (SSH bypass for old clients)
-alias oci='ssh -i ~/.ssh/id_ecdsa ubuntu@YOUR_OCI_IP -t "tmux attach || tmux new"'
+alias oci='ssh -i $SSH_KEY $OCI_USER@$OCI_IP -t "tmux attach || tmux new"'
 
 # Option 2: Local AI Chat Client
 alias ai='python ~/scripts/local_chat.py'

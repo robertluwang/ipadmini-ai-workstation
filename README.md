@@ -41,4 +41,11 @@ Run the installation script directly on your jailbroken iPad (e.g., in NewTerm o
 ./install.sh
 ```
 
+Then copy and configure your environment variables:
+
+```bash
+cp .env.template ~/.env
+nano ~/.env # add your OCI IP, user, SSH key, and LiteLLM keys
+```
+
 Ensure you read `design.md` for proper configuration of your OCI VM and LiteLLM environment variables.

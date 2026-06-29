@@ -12,9 +12,9 @@ except ImportError:
     import urllib2
 
 def chat():
-    url = os.environ.get("LITELLM_URL", "http://localhost:4000") + "/chat/completions"
+    url = os.environ.get("LITELLM_URL", "http://127.0.0.1:4000/v1/chat/completions")
     key = os.environ.get("LITELLM_MASTER_KEY", "")
-    model = os.environ.get("LITELLM_MODEL", "gemini-1.5-pro-preview")
+    model = os.environ.get("LITELLM_MODEL", "gemini-flash")
 
     if not key:
         print("Warning: LITELLM_MASTER_KEY environment variable is not set.")
